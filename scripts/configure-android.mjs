@@ -120,7 +120,8 @@ public class MainActivity extends BridgeActivity {
         webView.setWebChromeClient(new BridgeWebChromeClient(currentBridge) {
             @Override
             public void onPermissionRequest(final PermissionRequest request) {
-                if (currentBridge.isTrustedOrigin(request.getOrigin())
+                if (request.getOrigin() != null && currentBridge.getLocalUrl() != null && java.util.Objects.equals(android.net.Uri.parse(currentBridge.getLocalUrl()).getHost(), request.getOrigin().getHost()
+                )
                     && ContextCompat.checkSelfPermission(
                         MainActivity.this,
                         Manifest.permission.RECORD_AUDIO
